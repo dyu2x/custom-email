@@ -1,0 +1,17 @@
+services:
+  webmail:
+    build: .
+    container_name: mesina_webmail
+    restart: unless-stopped
+    ports:
+      - "${WEBMAIL_PORT:-3000}:3000"
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET}
+      PORT: 3000
+      BRAND_NAME: ${BRAND_NAME:-Mesina Farms Webmail}
+      IMAP_HOST: ${IMAP_HOST:-imap.purelymail.com}
+      IMAP_PORT: ${IMAP_PORT:-993}
+      SMTP_HOST: ${SMTP_HOST:-smtp.purelymail.com}
+      SMTP_PORT: ${SMTP_PORT:-465}
+    volumes:
+      - ./assets:/app/public/assets:ro
